@@ -1,0 +1,162 @@
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container nav-container">
+      <span class="navbar-brand" (click)="openHome()">
+        <i class="bi bi-check2-square me-2"></i>{{ languageService.t('nav.taskTracker') }}
+      </span>
+
+      <div class="theme-selector-login" *ngIf="router.url === '/login'">
+        <button mat-icon-button [matMenuTriggerFor]="themeMenu" [matTooltip]="languageService.t('nav.changeTheme')">
+          <mat-icon>palette</mat-icon>
+        </button>
+        <mat-menu #themeMenu="matMenu">
+          <div class="theme-menu-section">
+            <div class="theme-label">{{ languageService.t('nav.chooseTheme') }}</div>
+            <div class="theme-options">
+              <div class="theme-option theme-green-option" [class.active]="currentTheme === 'green'" (click)="setTheme('green')" [matTooltip]="languageService.t('settings.themeGreen')"></div>
+              <div class="theme-option theme-blue-option" [class.active]="currentTheme === 'blue'" (click)="setTheme('blue')" [matTooltip]="languageService.t('settings.themeBlue')"></div>
+              <div class="theme-option theme-black-option" [class.active]="currentTheme === 'black'" (click)="setTheme('black')" [matTooltip]="languageService.t('settings.themeDark')"></div>
+            </div>
+          </div>
+        </mat-menu>
+
+        <button mat-icon-button [matMenuTriggerFor]="langMenu" [matTooltip]="languageService.t('nav.changeLanguage')" class="ms-2">
+          <mat-icon>language</mat-icon>
+        </button>
+        <mat-menu #langMenu="matMenu">
+          <button mat-menu-item (click)="languageService.setLanguage('en')">
+            <span [class.fw-bold]="languageService.currentLanguage() === 'en'">English</span>
+          </button>
+          <button mat-menu-item (click)="languageService.setLanguage('ru')">
+            <span [class.fw-bold]="languageService.currentLanguage() === 'ru'">Русский</span>
+          </button>
+        </mat-menu>
+      </div>
+      
+      <div class="ms-auto">
+        <span class="navbar-brand user-menu" *ngIf="authService.isLoggedIn()" [matMenuTriggerFor]="userMenu">
+          @if (commonService.userAvatar()) {
+            <img class="user-avatar" [src]="commonService.userAvatar()!" alt="User avatar">
+          } @else {
+            <i class="bi bi-person-circle"></i>
+          }
+        </span>
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item (click)="openProfile()">
+            <mat-icon>person</mat-icon>
+            <span>{{commonService.userName()}} </span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="openDashboard()">
+            <mat-icon>task</mat-icon>
+            <span>{{ languageService.t('nav.tasks') }}</span>
+          </button>
+          <button mat-menu-item (click)="openAnalytics()">
+            <mat-icon>analytics</mat-icon>
+            <span>{{ languageService.t('nav.analytics') }}</span>
+          </button>
+          <button mat-menu-item (click)="openSettings()">
+            <mat-icon>settings</mat-icon>
+            <span>{{ languageService.t('nav.settings') }}</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>{{ languageService.t('nav.logout') }}</span>
+          </button>
+        </mat-menu>
+      </div>
+    </div>
+  </nav>
+
+
+@if (isSettingsOpen) {
+<div class="modal-backdrop" (click)="closeSettings()"></div>
+<div class="modal-dialog" (click)="$event.stopPropagation()">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ languageService.t('settings.title') }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="p-3">
+      <div class="settings-section">
+        <h6>{{ languageService.t('settings.appearance') }}</h6>
+        <div class="theme-selector mt-2">
+          <div 
+            class="theme-option theme-green-option" 
+            [class.active]="currentTheme === 'green'"
+            (click)="setTheme('green')" 
+            [matTooltip]="languageService.t('settings.themeGreen')">
+          </div>
+          <div 
+            class="theme-option theme-blue-option" 
+            [class.active]="currentTheme === 'blue'"
+            (click)="setTheme('blue')" 
+            [matTooltip]="languageService.t('settings.themeBlue')">
+          </div>
+          <div 
+            class="theme-option theme-black-option" 
+            [class.active]="currentTheme === 'black'"
+            (click)="setTheme('black')" 
+            [matTooltip]="languageService.t('settings.themeDark')">
+          </div>
+        </div>
+      </div>
+      
+      <mat-divider class="my-3"></mat-divider>
+      
+      <div class="settings-section">
+        <h6>{{ languageService.t('settings.language') }}</h6>
+        <mat-form-field appearance="outline" class="w-100 mt-2">
+          <mat-select [value]="languageService.currentLanguage()" (selectionChange)="setLanguage($event.value)">
+            <mat-option value="en">{{ languageService.t('settings.langEnglish') }}</mat-option>
+            <mat-option value="ru">Русский</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <mat-divider class="my-3"></mat-divider>
+
+      <div class="settings-section">
+        <h6>{{ languageService.t('settings.features') }}</h6>
+        <div class="feature-toggle-row mt-2">
+          <div class="feature-toggle-text">
+            <div class="feature-toggle-title">{{ languageService.t('settings.featurePredictionAccuracy') }}</div>
+            <small class="text-muted">{{ languageService.t('settings.featurePredictionAccuracyHint') }}</small>
+          </div>
+          <button
+            type="button"
+            class="ios-switch"
+            [class.is-on]="commonService.showPredictionAccuracy()"
+            role="switch"
+            [attr.aria-checked]="commonService.showPredictionAccuracy()"
+            (click)="togglePredictionAccuracyFeature(!commonService.showPredictionAccuracy())">
+            <span class="ios-switch__thumb"></span>
+          </button>
+        </div>
+      </div>
+
+      <mat-divider class="my-3"></mat-divider>
+
+      <div class="settings-section">
+        <h6>{{ languageService.t('settings.timeEstimation') }}</h6>
+        <div class="settings-danger-block mt-2">
+          <small class="text-muted">{{ languageService.t('settings.timeEstimationResetHint') }}</small>
+          <button mat-stroked-button type="button" class="w-100 settings-danger-action" (click)="resetPersonalization()" [disabled]="isResettingPersonalization">
+            {{ isResettingPersonalization ? languageService.t('profile.saving') : languageService.t('profile.personalizationReset') }}
+          </button>
+        </div>
+      </div>
+
+      <mat-divider class="my-3"></mat-divider>
+      
+      <div class="settings-section">
+        <h6>{{ languageService.t('settings.about') }}</h6>
+        <p class="text-muted mb-0">{{ languageService.t('settings.version') }}</p>
+        <small class="text-muted">{{ languageService.t('settings.description') }}</small>
+      </div>
+    </mat-card-content>
+    <mat-card-actions align="end" class="p-3">
+      <button mat-raised-button (click)="closeSettings()">{{ languageService.t('settings.close') }}</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+}

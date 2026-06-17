@@ -1,0 +1,117 @@
+.add-task-card {
+  height: auto;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  animation: addTaskAppear 0.36s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(14, 22, 34, 0.08);
+  }
+}
+
+.add-task-card__content {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.25rem !important;
+}
+
+.add-task-form .input-group {
+  margin-top: 0.35rem !important;
+}
+
+.add-task-form .input-group:first-child {
+  margin-top: 0.7rem !important;
+}
+
+.add-task-form .input-group:nth-child(2) {
+  margin-top: 0.85rem !important;
+}
+
+.add-task-card__actions {
+  padding-top: 0;
+  padding-bottom: 0.75rem !important;
+}
+
+:host ::ng-deep .add-task-form .mat-mdc-form-field-subscript-wrapper {
+  margin-top: 0;
+}
+
+:host ::ng-deep .add-task-form textarea[matInput] {
+  resize: vertical;
+  min-height: 3.6rem;
+}
+
+:host ::ng-deep .add-task-form .mat-mdc-text-field-wrapper {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+:host ::ng-deep .add-task-form .mat-mdc-form-field-infix {
+  min-height: 44px;
+  padding-top: 12px !important;
+  padding-bottom: 8px !important;
+}
+
+:host ::ng-deep .add-task-form input[formControlName="taskTitle"]::placeholder {
+  text-align: left;
+}
+
+:host ::ng-deep .add-task-form .input-group:nth-child(-n+2) .mat-mdc-form-field-infix {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+:host ::ng-deep .add-task-form .input-group:nth-child(-n+2) .mat-mdc-text-field-wrapper,
+:host ::ng-deep .add-task-form .input-group:nth-child(-n+2) .mat-mdc-form-field-flex {
+  min-height: 56px;
+  height: 56px;
+  align-items: center;
+}
+
+:host ::ng-deep .add-task-form .input-group:nth-child(-n+2) input[matInput] {
+  margin: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  height: 56px;
+  line-height: 56px;
+  align-self: center;
+}
+
+:host ::ng-deep .add-task-form .row.mt-2 .mat-mdc-text-field-wrapper,
+:host ::ng-deep .add-task-form .row.mt-2 .mat-mdc-form-field-flex {
+  min-height: 52px;
+  height: 52px;
+  align-items: center;
+}
+
+:host ::ng-deep .add-task-form .row.mt-2 .mat-mdc-form-field-infix {
+  min-height: 52px;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+:host ::ng-deep .add-task-form .row.mt-2 .mat-mdc-select-value,
+:host ::ng-deep .add-task-form .row.mt-2 .mat-mdc-select-placeholder {
+  transform: translateY(3px);
+}
+
+:host ::ng-deep .add-task-card .mat-mdc-raised-button {
+  border-radius: 10px;
+}
+
+:host ::ng-deep .add-task-form .mat-mdc-form-field-error {
+  color: #dc3545 !important;
+}
+
+@keyframes addTaskAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

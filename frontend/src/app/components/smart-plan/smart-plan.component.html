@@ -1,0 +1,152 @@
+<mat-card appearance="outlined" class="smart-plan-card">
+  <mat-card-header>
+    <mat-card-title>
+      <div class="d-flex align-items-center">
+        <mat-icon class="me-2 text-accent">psychology</mat-icon>
+        {{ languageService.t('smartPlan.title') }}
+      </div>
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="p-3 smart-plan-content">
+    <p class="text-muted small">{{ languageService.t('smartPlan.description') }}</p>
+
+    @if (isLoading) {
+    <div class="text-center py-4">
+      <mat-icon class="spin fs-1">autorenew</mat-icon>
+      <p class="text-muted mt-2">{{ languageService.t('smartPlan.loading') }}</p>
+    </div>
+    }
+
+    @if (!isLoading && plannedTasks.length === 0) {
+    <div class="smart-plan-empty-shell mt-3" [class.without-accuracy]="!commonService.showPredictionAccuracy()">
+      <div class="smart-plan-empty-box">
+        <mat-icon class="smart-plan-empty-icon text-muted">event_available</mat-icon>
+        <p class="text-muted mb-0">{{ languageService.t('smartPlan.noTasks') }}</p>
+      </div>
+    </div>
+    }
+
+    @if (!isLoading && plannedTasks.length > 0) {
+        <div class="plan-shell mt-3" [class.without-accuracy]="!commonService.showPredictionAccuracy()">
+          <div class="d-flex justify-content-between align-items-center mb-3 p-2 rounded bg-primary bg-opacity-10">
+            <small class="fw-bold">
+              <mat-icon class="small-icon">schedule</mat-icon>
+              {{ getPlannedTasksLabel(plannedTasks.length) }} &middot; {{ formatMinutes(getTotalEstimatedTime()) }}
+            </small>
+          </div>
+
+        <div class="plan-list-wrapper" [class.collapsed]="isPlanCollapsedView()" [class.expanded]="!isPlanCollapsedView()" [class.no-toggle]="!shouldShowPlanToggle()">
+          <div class="plan-list-content">
+            @for (task of plannedTasks; track task._id; let i = $index) {
+            <div class="smart-plan-item p-3 mb-2 rounded border d-flex align-items-start gap-3">
+              <div class="rank-badge text-center">
+                <strong class="fs-5" [class]="getScoreColor(task.smartScore || 0)">{{ i + 1 }}</strong>
+                <small class="d-block text-muted">{{ task.smartScore }}pts</small>
+              </div>
+              <div class="smart-plan-item-body flex-grow-1">
+                <div class="smart-plan-item-main mb-1">
+                  <strong class="smart-plan-task-title">{{ task.title }}</strong>
+                  <div class="smart-plan-badges">
+                    <span class="badge {{ getCategoryClass(task.category) }}">{{ getCategoryLabel(task.category) }}</span>
+                    <span class="badge bg-secondary">{{ getPriorityLabel(task.priority) }}</span>
+                  </div>
+                </div>
+                <div class="smart-plan-meta-row">
+                  @if (task.estimatedTime) {
+                  <small class="text-info smart-plan-estimated-time">
+                    <mat-icon class="small-icon smart-plan-estimated-icon">psychology</mat-icon>
+                    {{ formatMinutes(task.estimatedTime) }}
+                  </small>
+                  }
+                  @if (task.deadline) {
+                  <small class="smart-plan-deadline" [class.text-danger]="isOverdue(task.deadline)">
+                    <mat-icon class="small-icon">event</mat-icon>
+                    {{ task.deadline | localizedDate:'short' }}
+                  </small>
+                  }
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+
+          @if (shouldShowPlanToggle() && !isPlanExpanded) {
+          <div class="plan-toggle-zone with-fade">
+            <button mat-stroked-button color="primary" class="plan-toggle-btn" (click)="togglePlanExpanded()" [attr.aria-expanded]="isPlanExpanded">
+              <mat-icon>expand_more</mat-icon>
+              {{ languageService.t('smartPlan.showMore') }}
+            </button>
+          </div>
+          }
+        </div>
+
+        @if (shouldShowPlanToggle() && isPlanExpanded) {
+        <div class="plan-toggle-zone expanded-zone mt-2 reveal-zone">
+          <button mat-stroked-button color="primary" class="plan-toggle-btn" (click)="togglePlanExpanded()" [attr.aria-expanded]="isPlanExpanded">
+            <mat-icon>expand_less</mat-icon>
+            {{ languageService.t('smartPlan.showLess') }}
+          </button>
+        </div>
+        }
+      </div>
+    }
+
+    @if (commonService.showPredictionAccuracy()) {
+    <mat-divider class="my-3"></mat-divider>
+
+    
+    <div class="prediction-accuracy">
+      <h6 class="d-flex align-items-center">
+        <mat-icon class="me-1 small-icon">analytics</mat-icon>
+        {{ languageService.t('prediction.title') }}
+      </h6>
+      @if (accuracy && accuracy.count > 0) {
+      <div class="row g-2 mt-2">
+        <div class="col-4">
+          <div class="p-2 rounded border text-center">
+            <div class="fw-bold text-primary">{{ accuracy.mape !== null ? accuracy.mape : '—' }}{{ accuracy.mape !== null ? languageService.t('prediction.percent') : '' }}</div>
+            <small class="text-muted">{{ languageService.t('prediction.mape') }}</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-2 rounded border text-center">
+            <div class="fw-bold">{{ accuracy.mae !== null ? accuracy.mae : '—' }}</div>
+            <small class="text-muted">{{ languageService.t('prediction.mae') }}</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-2 rounded border text-center">
+            <div class="fw-bold">{{ accuracy.count }}</div>
+            <small class="text-muted">{{ languageService.t('prediction.samples') }}</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-2 rounded border text-center">
+            <div class="fw-bold text-success">{{ formatPercent(accuracy.within_range_pct) }}</div>
+            <small class="text-muted">{{ languageService.t('prediction.rangeCoverage') }}</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-2 rounded border text-center">
+            <div class="fw-bold">{{ formatPercent(accuracy.avg_confidence_pct) }}</div>
+            <small class="text-muted">{{ languageService.t('prediction.avgConfidence') }}</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-2 rounded border text-center">
+            <div class="fw-bold text-warning">{{ formatPercent(accuracy.ood_pct) }}</div>
+            <small class="text-muted">{{ languageService.t('prediction.oodRate') }}</small>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2 d-flex flex-wrap gap-3 small text-muted">
+        <span>{{ languageService.t('prediction.withBounds') }}: {{ accuracy.with_bounds_count ?? 0 }}</span>
+        <span>{{ languageService.t('prediction.withConfidence') }}: {{ accuracy.with_confidence_count ?? 0 }}</span>
+      </div>
+      } @else {
+      <p class="text-muted small mb-0">{{ languageService.t('prediction.noData') }}</p>
+      }
+    </div>
+    }
+  </mat-card-content>
+</mat-card>

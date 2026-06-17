@@ -1,0 +1,206 @@
+mat-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+mat-card-content {
+  padding: 0.5rem !important;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.custom-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  
+  mat-card-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0 !important;
+  }
+}
+
+.header-actions {
+  margin-left: auto;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  
+  .month-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    min-width: 120px;
+    text-align: center;
+    line-height: 32px;
+  }
+  
+  button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      color: #666;
+    }
+    
+    &:hover mat-icon {
+      color: #1976d2;
+    }
+  }
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: auto repeat(6, 1fr);
+  gap: 3px;
+  flex: 1;
+  min-height: 0;
+}
+
+.weekday-header {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.65rem;
+  color: #666;
+  padding: 4px 2px;
+  text-transform: uppercase;
+}
+
+.calendar-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  font-size: 0.75rem;
+  min-height: 0;
+  
+  &:hover {
+    background: #f5f5f5;
+    transform: scale(1.05);
+  }
+  
+  .day-number {
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  
+  .task-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: #1976d2;
+    color: white;
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    font-weight: 600;
+  }
+  
+  &.other-month {
+    opacity: 0.3;
+    background: #fafafa;
+  }
+  
+  &.today {
+    background: #e3f2fd;
+    border-color: #1976d2;
+    font-weight: 700;
+    
+    .day-number {
+      color: #1976d2;
+    }
+  }
+  
+  &.has-deadline {
+    background: #fff3e0;
+    border-color: #ff9800;
+    
+    &:hover {
+      background: #ffe0b2;
+    }
+  }
+  
+  &.today.has-deadline {
+    background: #e3f2fd;
+    border-color: #1976d2;
+
+    .day-number {
+      color: #1976d2;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  mat-card {
+    max-height: 450px;
+  }
+  
+  .calendar-grid {
+    min-height: 320px;
+  }
+  
+  .calendar-nav {
+    .month-name {
+      font-size: 0.8rem;
+      min-width: 100px;
+      line-height: 28px;
+    }
+    
+    button {
+      width: 28px;
+      height: 28px;
+      
+      mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+  
+  .weekday-header {
+    font-size: 0.6rem;
+    padding: 3px 1px;
+  }
+  
+  .calendar-day {
+    .day-number {
+      font-size: 0.7rem;
+    }
+    
+    .task-indicator {
+      width: 12px;
+      height: 12px;
+      font-size: 0.5rem;
+    }
+  }
+  
+}

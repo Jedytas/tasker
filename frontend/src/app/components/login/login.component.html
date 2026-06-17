@@ -1,0 +1,229 @@
+<div class="landing-page">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center mb-5">
+          <h1 class="display-4 mb-3 text-nowrap">{{ languageService.t('login.welcome') }}</h1>
+          <p class="lead mb-4">
+            {{ languageService.t('login.description') }}
+          </p>
+          <div class="features row g-4 mb-5">
+            <div class="col-md-4">
+              <mat-icon class="feature-icon">check_circle</mat-icon>
+              <h5>{{ languageService.t('login.easyManagement') }}</h5>
+              <p>{{ languageService.t('login.easyManagementDesc') }}</p>
+            </div>
+            <div class="col-md-4">
+              <mat-icon class="feature-icon">palette</mat-icon>
+              <h5>{{ languageService.t('login.customThemes') }}</h5>
+              <p>{{ languageService.t('login.customThemesDesc') }}</p>
+            </div>
+            <div class="col-md-4">
+              <mat-icon class="feature-icon">insights</mat-icon>
+              <h5>{{ languageService.t('login.progressTracking') }}</h5>
+              <p>{{ languageService.t('login.progressTrackingDesc') }}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+          <mat-card appearance="outlined" class="login-card">
+            <mat-card-header class="justify-content-center">
+              <mat-card-title>{{ languageService.t('login.loginTitle') }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="p-4">
+              @if (isTelegramLoginInProgress) {
+                <div class="text-center mb-3 text-muted">
+                  {{ languageService.t('login.telegramAuthInProgress') }}
+                </div>
+              }
+
+              @if (telegramUnavailableMessage) {
+                <div class="text-center mb-3 text-warning-emphasis">
+                  {{ telegramUnavailableMessage }}
+                </div>
+              }
+
+              <form *ngIf="!isRegistering && !isForgotPasswordMode" (ngSubmit)="login()">
+                <mat-form-field appearance="outline" class="w-100 mb-3">
+                  <mat-label>{{ languageService.t('login.email') }}</mat-label>
+                  <input 
+                    matInput 
+                    [(ngModel)]="loginForm.email" 
+                    name="email"
+                    type="email" 
+                    [placeholder]="languageService.t('login.email')"
+                    required
+                  >
+                  <mat-icon matSuffix>email</mat-icon>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="w-100 mb-3">
+                  <mat-label>{{ languageService.t('login.password') }}</mat-label>
+                  <input 
+                    matInput 
+                    [(ngModel)]="loginForm.password" 
+                    name="password"
+                    type="password" 
+                    [placeholder]="languageService.t('login.password')"
+                    required
+                  >
+                  <mat-icon matSuffix>lock</mat-icon>
+                </mat-form-field>
+                
+                <button 
+                  mat-raised-button 
+                  color="primary" 
+                  class="w-100"
+                  type="submit"
+                >
+                  {{ languageService.t('login.loginButton') }}
+                </button>
+
+                <div class="text-center mt-3">
+                  <button 
+                    mat-button 
+                    color="primary" 
+                    class="login-link-action"
+                    type="button"
+                    (click)="openForgotPassword()"
+                  >
+                    {{ languageService.t('login.forgotPassword') }}
+                  </button>
+                </div>
+
+                <mat-divider class="my-4"></mat-divider>
+
+                <div class="text-center mt-3">
+                    <p class="mb-0">{{ languageService.t('login.noAccount') }}</p>
+                    <button 
+                      mat-button 
+                      color="primary" 
+                      class="login-link-action"
+                      type="button"
+                      (click)="toggleRegister()"
+                    >
+                      {{ languageService.t('login.createAccount') }}
+                    </button>
+                  </div>
+              </form>
+
+              <form *ngIf="isForgotPasswordMode" (ngSubmit)="forgotPassword()">
+                <mat-form-field appearance="outline" class="w-100 mb-3">
+                  <mat-label>{{ languageService.t('login.email') }}</mat-label>
+                  <input 
+                    matInput 
+                    [(ngModel)]="forgotPasswordEmail" 
+                    name="forgotPasswordEmail"
+                    type="email" 
+                    [placeholder]="languageService.t('login.email')"
+                    required
+                  >
+                  <mat-icon matSuffix>email</mat-icon>
+                </mat-form-field>
+
+                <button 
+                  mat-raised-button 
+                  color="primary" 
+                  class="w-100"
+                  type="submit"
+                  [disabled]="forgotPasswordCooldownSeconds > 0"
+                >
+                  {{ forgotPasswordCooldownSeconds > 0
+                    ? languageService.t('password.sendResetLinkCooldown') + ' ' + forgotPasswordCooldownSeconds + ' c'
+                    : languageService.t('password.sendResetLink') }}
+                </button>
+
+                <div class="text-center mt-3">
+                  <button 
+                    mat-button 
+                    color="primary" 
+                    type="button"
+                    (click)="closeForgotPassword()"
+                  >
+                    {{ languageService.t('login.loginInstead') }}
+                  </button>
+                </div>
+              </form>
+
+              <form *ngIf="isRegistering" (ngSubmit)="register()">
+                <mat-form-field appearance="outline" class="w-100 mb-3">
+                  <mat-label>{{ languageService.t('login.fullName') }}</mat-label>
+                  <input 
+                    matInput 
+                    [(ngModel)]="registerForm.name" 
+                    name="name"
+                    type="text" 
+                    [placeholder]="languageService.t('login.fullName')"
+                    required
+                  >
+                  <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-100 mb-3">
+                  <mat-label>{{ languageService.t('login.email') }}</mat-label>
+                  <input 
+                    matInput 
+                    [(ngModel)]="registerForm.email" 
+                    name="email"
+                    type="email" 
+                    [placeholder]="languageService.t('login.email')"
+                    required
+                  >
+                  <mat-icon matSuffix>email</mat-icon>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="w-100 mb-3">
+                  <mat-label>{{ languageService.t('login.password') }}</mat-label>
+                  <input 
+                    matInput 
+                    [(ngModel)]="registerForm.password" 
+                    name="password"
+                    type="password" 
+                    [placeholder]="languageService.t('login.password')"
+                    required
+                  >
+                  <mat-icon matSuffix>lock</mat-icon>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-100 mb-3">
+                  <mat-label>{{ languageService.t('login.confirmPassword') }}</mat-label>
+                  <input 
+                    matInput 
+                    [(ngModel)]="registerForm.confirmPassword" 
+                    name="confirmPassword"
+                    type="password" 
+                    [placeholder]="languageService.t('login.confirmPassword')"
+                    required
+                  >
+                  <mat-icon matSuffix>lock_clock</mat-icon>
+                </mat-form-field> 
+                
+                <button 
+                  mat-raised-button 
+                  color="primary" 
+                  class="w-100"
+                  type="submit"
+                >
+                  {{ languageService.t('login.register') }}
+                </button>
+
+                <mat-divider class="my-4"></mat-divider>
+
+                <div class="text-center mt-3">
+                  <p class="mb-0">{{ languageService.t('login.haveAccount') }}</p>
+                  <button 
+                    mat-button 
+                    color="primary" 
+                    type="button"
+                    (click)="toggleRegister()"
+                  >
+                    {{ languageService.t('login.loginInstead') }}
+                  </button>
+                </div>
+              </form>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,268 @@
+.analytics-top-grid {
+  align-items: flex-start;
+}
+
+.analytics-top-grid {
+  --bs-gutter-x: 1rem;
+}
+
+@media (min-width: 1200px) {
+  .analytics-top-grid {
+    align-items: stretch;
+  }
+
+  .analytics-top-grid > div {
+    display: flex;
+  }
+
+  ::ng-deep .analytics-top-grid app-activity-heatmap {
+    display: block;
+    width: 100%;
+  }
+
+  ::ng-deep .analytics-top-grid app-activity-heatmap .activity-heatmap-card {
+    height: 100%;
+  }
+
+  .analytics-side-cards {
+    height: 100%;
+    grid-template-rows: 0.9fr 1.1fr;
+  }
+}
+
+::ng-deep .analytics-grid > div {
+  display: flex;
+}
+
+::ng-deep .analytics-grid app-task-statistics,
+::ng-deep .analytics-grid app-productivity-chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+::ng-deep .analytics-grid app-task-statistics .mat-mdc-card,
+::ng-deep .analytics-grid app-productivity-chart .mat-mdc-card {
+  height: 100%;
+}
+
+::ng-deep .analytics-grid app-productivity-chart .chart-container {
+  min-height: 100%;
+}
+
+::ng-deep .analytics-grid app-productivity-chart .chart-bars {
+  height: 250px;
+}
+
+::ng-deep .analytics-grid app-productivity-chart .bar-stack {
+  height: 230px;
+}
+
+::ng-deep .analytics-grid app-productivity-chart .no-data-message {
+  height: 250px;
+}
+
+.analytics-side-cards {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  align-content: start;
+}
+
+.analytics-insight-card {
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+::ng-deep app-activity-heatmap .activity-heatmap-card,
+::ng-deep .analytics-grid app-task-statistics .mat-mdc-card,
+::ng-deep .analytics-grid app-productivity-chart .mat-mdc-card {
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .analytics-insight-card:hover,
+  ::ng-deep app-activity-heatmap .activity-heatmap-card:hover,
+  ::ng-deep .analytics-grid app-task-statistics .mat-mdc-card:hover,
+  ::ng-deep .analytics-grid app-productivity-chart .mat-mdc-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(14, 22, 34, 0.08);
+  }
+}
+
+.analytics-insight-card .mat-mdc-card-content {
+  margin-bottom: 0;
+}
+
+.analytics-insight-card__content {
+  padding: 12px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  gap: 6px;
+}
+
+.analytics-insight-card__content--weekly {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  gap: 10px;
+}
+
+.insight-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 0;
+  line-height: 1.1;
+}
+
+.insight-value {
+  font-size: clamp(1.25rem, 1.45vw, 1.55rem);
+  line-height: 1.05;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.insight-meta {
+  margin-top: 0;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.weekly-heatmap-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.weekly-heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  align-items: start;
+}
+
+.weekly-heatmap-day {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+
+.weekly-heatmap-day.is-today .weekly-heatmap-label {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.weekly-heatmap-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  max-width: 32px;
+  border-radius: 6px;
+  background-color: #ebedf0;
+}
+
+.weekly-heatmap-cell.level-0 {
+  background-color: #ebedf0;
+}
+
+.weekly-heatmap-cell.level-1 {
+  background-color: #9be9a8;
+}
+
+.weekly-heatmap-cell.level-2 {
+  background-color: #40c463;
+}
+
+.weekly-heatmap-cell.level-3 {
+  background-color: #30a14e;
+}
+
+.weekly-heatmap-cell.level-4 {
+  background-color: #216e39;
+}
+
+.weekly-heatmap-label {
+  font-size: 0.74rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+:host-context(body.theme-black) {
+  .insight-label,
+  .insight-meta,
+  .weekly-heatmap-label {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .insight-value {
+    color: #ffffff;
+  }
+
+  .weekly-heatmap-cell.level-0 {
+    background-color: #2d333b;
+  }
+
+  .weekly-heatmap-cell.level-1 {
+    background-color: #0e4429;
+  }
+
+  .weekly-heatmap-cell.level-2 {
+    background-color: #006d32;
+  }
+
+  .weekly-heatmap-cell.level-3 {
+    background-color: #26a641;
+  }
+
+  .weekly-heatmap-cell.level-4 {
+    background-color: #39d353;
+  }
+}
+
+:host-context(body.theme-blue),
+:host-context(body.theme-green) {
+  .insight-label {
+    color: rgba(31, 41, 55, 0.7);
+  }
+
+  .insight-meta,
+  .weekly-heatmap-label {
+    color: rgba(31, 41, 55, 0.78);
+  }
+
+  .insight-value,
+  .weekly-heatmap-day.is-today .weekly-heatmap-label {
+    color: #111827;
+  }
+}
+
+@media (max-width: 1199px) {
+  .analytics-side-cards {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 576px) {
+  .weekly-heatmap-grid {
+    gap: 5px;
+  }
+
+  .weekly-heatmap-cell {
+    min-width: 18px;
+    max-width: none;
+    border-radius: 4px;
+  }
+
+  .weekly-heatmap-label {
+    font-size: 0.64rem;
+  }
+}
